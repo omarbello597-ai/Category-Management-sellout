@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
 // ── Versión de la app ── Súbela (cambia el texto) cada vez que publiques un cambio.
-const APP_VERSION='2026-11-30.4';
+const APP_VERSION='2026-11-30.5';
 (function(){
   let _swReg=null, _avisado=false;
   if('serviceWorker' in navigator){
@@ -3151,7 +3151,7 @@ function renderDashboard(){
                 +'<div><div class="cv-mini-l">Real</div><div class="cv-mini-v" style="color:var(--acc);font-size:14px;">'+fmtM(c.v26)+'</div></div>'
                 +(soP>0?'<div><div class="cv-mini-l">Proy.</div><div class="cv-mini-v" style="color:'+proyColor+';font-size:16px;font-weight:700;">'+fmtM(soP)+'</div></div>':'')
                 +(soPptoMes2>0?'<div><div class="cv-mini-l">Ppto</div><div class="cv-mini-v" style="color:var(--muted);font-size:14px;">'+fmtM(soPptoMes2)+'</div></div>':'')
-                +'<div><div class="cv-mini-l">vs 2025</div><div class="cv-mini-v" style="color:'+(c.varV>=0?'var(--pos)':'var(--neg)')+';font-size:14px;">'+sg(c.varV)+c.varV.toFixed(1)+'%</div></div>'
+                +'<div><div class="cv-mini-l">vs 2025</div><div class="cv-mini-v" style="color:'+(c.varV>=0?'var(--pos)':'var(--neg)')+';font-size:14px;">'+sg(c.varV)+c.varV.toFixed(1)+'%</div><div style="font-family:var(--fm);font-size:8px;color:var(--muted);margin-top:1px;">'+fmtM(c.v25)+' en 2025</div></div>'
               +'</div>'+barHtml
             +'</div>'
           +'</div></div>'
