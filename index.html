@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
 // ── Versión de la app ── Súbela (cambia el texto) cada vez que publiques un cambio.
-const APP_VERSION='2026-12-17.1';
+const APP_VERSION='2026-12-19.1';
 (function(){
   let _swReg=null, _avisado=false;
   if('serviceWorker' in navigator){
@@ -1502,6 +1502,7 @@ const CAD_LOGOS={
   'MECANELECTRO S.A.S.':           'Logo_MECANELECTRO.png',
   'MAKRO SUPERMAYORISTA S A S':    'Logo_MAKRO_SUPERMAYORISTA_S_A_S.png',
   'EASY':                          'Logo_EASY.jpg',
+  'PRICESMART':                    'Logo_PRICESMART.jpg',
 };
 function cadLogoHtml(cad,size=28){
   // Búsqueda exacta primero, luego parcial case-insensitive
@@ -3109,8 +3110,9 @@ function renderDashboard(){
       const corteHtmlCad=_fCcad.so
         ?'<div style="font-family:var(--fm);font-size:7px;color:var(--muted);margin-top:1px;">Al '+fmtFechaCorte(_fCcad.so)+'</div>'
         :corteHtml;
-      const headerBg=cumplPct>=90?'rgba(13,183,91,.05)':cumplPct>=75?'rgba(245,200,0,.05)':'rgba(229,25,44,.05)';
-      const headerBorder=cumplPct>=90?'#0DB75B':cumplPct>=75?'#F5C800':'#E5192C';
+      const sinPpto=soPpto<=0;
+      const headerBg=sinPpto?'rgba(120,130,150,.06)':cumplPct>=90?'rgba(13,183,91,.05)':cumplPct>=75?'rgba(245,200,0,.05)':'rgba(229,25,44,.05)';
+      const headerBorder=sinPpto?'#7A8296':cumplPct>=90?'#0DB75B':cumplPct>=75?'#F5C800':'#E5192C';
       const ppCadMes=cats.flatMap(cat=>PPTO.filter(r=>r.CATEGORIA===cat&&r.CADENA===c.cad&&_mesesParaSum.includes(r.MES)));
       const soRealMes2=ppCadMes.reduce((s,r)=>s+(r.SO_REAL_2026||0),0);
       const soPptoMes2=ppCadMes.reduce((s,r)=>s+(r.SO_PPTO_2026||0),0);
@@ -3119,10 +3121,10 @@ function renderDashboard(){
       const proyPct=soPptoMes2>0?soP/soPptoMes2*100:0;
       const proyColor=proyPct>=90?'var(--pos)':proyPct>=75?'var(--warn)':'var(--neg)';
       const gapColor=gap>=0?'var(--pos)':'var(--neg)';
-      const cumplPill='<span class="pill '+(cumplPct>=75?'pos':'neg')+'" style="font-size:10px;padding:3px 9px;">Hoy: '+cumplPct.toFixed(1)+'%</span>';
+      const cumplPill=sinPpto?'<span class="pill" style="font-size:9px;padding:3px 9px;background:rgba(120,130,150,.15);color:var(--muted);border-color:rgba(120,130,150,.35);">Sin ppto · evento</span>':'<span class="pill '+(cumplPct>=75?'pos':'neg')+'" style="font-size:10px;padding:3px 9px;">Hoy: '+cumplPct.toFixed(1)+'%</span>';
       const pPS=proyPct>=75&&proyPct<90?'background:rgba(245,200,0,.22);color:var(--warn);border-color:rgba(200,150,0,.55);font-weight:700;':'';
       const pPC=proyPct>=90?'pos':proyPct>=75?'':'neg';
-      const proyPill='<span class="pill '+pPC+'" style="font-size:10px;padding:3px 9px;'+pPS+'">Proy: '+proyPct.toFixed(1)+'%</span>';
+      const proyPill=sinPpto?'':'<span class="pill '+pPC+'" style="font-size:10px;padding:3px 9px;'+pPS+'">Proy: '+proyPct.toFixed(1)+'%</span>';
       const barHtml=soPptoMes2>0
         ?'<div class="pace-bar-wrap">'
           +'<div class="pace-bar-real" style="width:'+Math.min(c.v26/soPptoMes2*100,100)+'%;background:'+(c.v26/soPptoMes2>=pacePosSG?'var(--pos)':'var(--neg)')+';"></div>'
